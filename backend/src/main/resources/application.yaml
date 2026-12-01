@@ -4,7 +4,7 @@ spring:
   application:
     name: panandino-pedidos
   datasource:
-    url: ${DB_URL:jdbc:postgresql://localhost:5433/panandino}
+    url: ${DB_URL:jdbc:mysql://localhost:3307/panandino?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=America/Lima}
     username: ${DB_USER:panandino}
     password: ${DB_PASSWORD:panandino}
   jpa:

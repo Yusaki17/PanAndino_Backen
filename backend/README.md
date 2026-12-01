@@ -1,6 +1,6 @@
 # PanAndino — backend
 
-Servicio REST para registrar y consultar pedidos de producción. Está hecho con Java 21, Spring Boot, Spring Data JPA y PostgreSQL, siguiendo la separación sencilla que se usa en PharmaSoft.
+Servicio REST para registrar y consultar pedidos de producción. Está hecho con Java 21, Spring Boot y Spring Data JPA, siguiendo la separación sencilla que se usa en PharmaSoft. MySQL es la única parte que se ejecuta en Docker; el servicio Spring Boot se inicia desde IntelliJ.
 
 ## API
 
@@ -13,10 +13,10 @@ El JSON usa nombres en español y `snake_case`, por ejemplo `fecha_entrega`. La 
 
 ## Ejecución local
 
-El servicio usa el puerto `18092`, seleccionado para no coincidir con los puertos configurados en PharmaSoft y Sol de Shirán. PostgreSQL se espera en `localhost:5433`; la URL y credenciales pueden sustituirse con `DB_URL`, `DB_USER` y `DB_PASSWORD`.
+El servicio usa el puerto `18092`. MySQL publica el puerto `3307` para no ocupar el `3306` habitual: `docker compose up -d mysql`. La URL y credenciales pueden sustituirse con `DB_URL`, `DB_USER` y `DB_PASSWORD`.
 
 ```powershell
 mvn spring-boot:run
 ```
 
-Antes de iniciar, crea la base `panandino` y un usuario `panandino` en PostgreSQL. La aplicación crea/actualiza la tabla al iniciar.
+Antes de iniciar el servicio, ejecuta el contenedor MySQL con Docker Compose. La aplicación crea o actualiza la tabla al iniciar.

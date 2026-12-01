@@ -26,12 +26,16 @@ public class Pedido {
 
     protected Pedido() { }
     public Pedido(String producto, int cantidad, LocalDate fechaEntrega, String turno, String cliente) {
+        this(null, producto, cantidad, fechaEntrega, turno, cliente, "PENDIENTE");
+    }
+    public Pedido(Long id, String producto, int cantidad, LocalDate fechaEntrega, String turno, String cliente, String estado) {
+        this.id = id;
         this.producto = producto;
         this.cantidad = cantidad;
         this.fechaEntrega = fechaEntrega;
         this.turno = turno;
         this.cliente = cliente;
-        this.estado = "PENDIENTE";
+        this.estado = estado;
     }
     public Long getId() { return id; }
     public String getProducto() { return producto; }
@@ -40,8 +44,4 @@ public class Pedido {
     public String getTurno() { return turno; }
     public String getCliente() { return cliente; }
     public String getEstado() { return estado; }
-    public void actualizar(String producto, int cantidad, LocalDate fechaEntrega, String turno, String cliente) {
-        if ("EN_HORNO".equals(estado)) throw new IllegalStateException("Un pedido en horno no se puede editar.");
-        this.producto = producto; this.cantidad = cantidad; this.fechaEntrega = fechaEntrega; this.turno = turno; this.cliente = cliente;
-    }
 }
