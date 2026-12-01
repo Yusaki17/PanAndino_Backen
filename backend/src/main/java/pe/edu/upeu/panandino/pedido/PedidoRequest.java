@@ -1,8 +1,11 @@
 package pe.edu.upeu.panandino.pedido;
 
 import jakarta.validation.constraints.*;
+import com.fasterxml.jackson.databind.PropertyNamingStrategies;
+import com.fasterxml.jackson.databind.annotation.JsonNaming;
 import java.time.LocalDate;
 
+@JsonNaming(PropertyNamingStrategies.SnakeCaseStrategy.class)
 public record PedidoRequest(
         @NotBlank(message = "El producto es obligatorio") String producto,
         @Min(value = 1, message = "La cantidad debe ser al menos 1")
